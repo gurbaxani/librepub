@@ -4,35 +4,33 @@
 
 ### Strategy
 
-**Committed** — one saturated color (deep olive) carries 30–60% of the surface. It anchors navigation, primary actions, key UI chrome. Content areas (reading surfaces, book listings) stay in the neutral palette for clarity and focus.
+**Restrained** — neutral tones with a single blue accent used sparingly (≤10% of surface). The accent appears only on primary actions, links, and small UI indicators. Content and reading surfaces stay purely neutral — the typography and layout do the expressive work.
 
 ### Mood
 
-> A well-curated independent bookstore at golden hour — olive wood shelves, warm paper, serious typography, and the quiet confidence of a place that has always been here.
+> A calm, well-lit reading room with soft northern light. Quiet, focused, nothing competing with the page.
 
 ### Light Mode
 
 | Role      | OKLCH                              | Usage                                                  |
 | --------- | ---------------------------------- | ------------------------------------------------------ |
 | `--bg`    | `oklch(1.000 0.000 0)`            | Page background — pure white                           |
-| `--surface` | `oklch(0.965 0.008 110)`        | Cards, panels, raised sections                         |
-| `--primary` | `oklch(0.450 0.140 110)`       | Navigation, primary buttons, branding chrome           |
-| `--ink`   | `oklch(0.100 0.008 110)`          | Body text — near-black with a whisper of olive         |
-| `--accent` | `oklch(0.720 0.130 45)`         | Links, badges, status pills, call-to-action highlights |
-| `--muted` | `oklch(0.460 0.005 110)`          | Secondary text, labels, metadata                       |
-| `--line`  | `oklch(0.880 0.006 110)`          | Borders, dividers, rules                               |
+| `--surface` | `oklch(0.970 0.006 260)`        | Cards, panels, raised sections                         |
+| `--ink`   | `oklch(0.080 0.005 260)`          | Body text — near-black with a whisper of cool blue     |
+| `--accent` | `oklch(0.550 0.160 260)`        | Links, primary buttons, badges — used sparingly        |
+| `--muted` | `oklch(0.450 0.005 260)`          | Secondary text, labels, metadata                       |
+| `--line`  | `oklch(0.900 0.005 260)`          | Borders, dividers, rules                               |
 
 ### Dark Mode
 
 | Role      | OKLCH                              | Usage                                                  |
 | --------- | ---------------------------------- | ------------------------------------------------------ |
 | `--bg`    | `oklch(0.060 0.000 0)`            | Page background — near-black, OLED-friendly            |
-| `--surface` | `oklch(0.120 0.010 110)`        | Cards, panels, raised sections                         |
-| `--primary` | `oklch(0.650 0.110 110)`       | Navigation, primary buttons, branding chrome           |
-| `--ink`   | `oklch(0.920 0.006 110)`          | Body text — near-white with a whisper of olive         |
-| `--accent` | `oklch(0.780 0.120 45)`         | Links, badges, status pills, CTA highlights            |
-| `--muted` | `oklch(0.580 0.004 110)`          | Secondary text, labels, metadata                       |
-| `--line`  | `oklch(0.200 0.008 110)`          | Borders, dividers, rules                               |
+| `--surface` | `oklch(0.110 0.008 260)`        | Cards, panels, raised sections                         |
+| `--ink`   | `oklch(0.930 0.003 260)`          | Body text — near-white with a whisper of cool blue     |
+| `--accent` | `oklch(0.650 0.140 260)`        | Links, primary buttons, badges                         |
+| `--muted` | `oklch(0.550 0.003 260)`          | Secondary text, labels, metadata                       |
+| `--line`  | `oklch(0.180 0.005 260)`          | Borders, dividers, rules                               |
 
 ### OLED Variant
 
@@ -44,11 +42,9 @@ Dark mode base color should switch to literal black on OLED displays:
 }
 ```
 
-Or expose an `.oled` class toggle for users who explicitly enable it.
-
 ### Text-on-color fills
 
-Primary and accent are both mid-luminance saturated colors. All text on filled primary/accent backgrounds uses **white** (`--bg` in dark mode or a dedicated `--on-primary` / `--on-accent` token at `oklch(0.950 0.000 0)`).
+Accent (`oklch(0.550 0.160 260)` in light mode) is mid-luminance and saturated. All text on filled accent backgrounds uses **white** (a dedicated `--on-accent` token at `oklch(0.970 0.000 0)`).
 
 ---
 
@@ -190,12 +186,12 @@ Section spacing varies: `--space-12` between sections, `--space-16` before major
 
 | Component       | Direction                                               |
 | --------------- | ------------------------------------------------------- |
-| Primary button  | Filled `--primary` bg, white text, 8px radius, no shadow |
-| Secondary btn   | Outlined `1px solid var(--primary)`, transparent bg      |
+| Primary button  | Filled `--accent` bg, white text, 8px radius, no shadow |
+| Secondary btn   | Outlined `1.5px solid var(--accent)`, transparent bg     |
 | Ghost btn       | Text only, hover uses `var(--surface)` bg                |
 | Cards           | `var(--surface)` bg, thin `var(--line)` border, 8px radius |
-| Inputs          | `var(--bg)` bg, `var(--line)` border, focus ring `var(--primary)` |
-| Nav             | `var(--primary)` bg in light, `var(--surface)` bg in dark |
+| Inputs          | `var(--bg)` bg, `var(--line)` border, focus ring `var(--accent)` |
+| Nav             | `var(--bg)` bg with `var(--line)` bottom border          |
 | Badges          | Filled `var(--accent)` bg, white text, 4px radius, small |
 | Links           | `var(--accent)` color, no underline by default, underline on hover |
 
@@ -210,12 +206,11 @@ Root variables should be defined using `@property` or plain `--` custom properti
 ```css
 :root {
   --bg: oklch(1.000 0 0);
-  --surface: oklch(0.965 0.008 110);
-  --primary: oklch(0.450 0.140 110);
-  --ink: oklch(0.100 0.008 110);
-  --accent: oklch(0.720 0.130 45);
-  --muted: oklch(0.460 0.005 110);
-  --line: oklch(0.880 0.006 110);
+  --surface: oklch(0.970 0.006 260);
+  --ink: oklch(0.080 0.005 260);
+  --accent: oklch(0.550 0.160 260);
+  --muted: oklch(0.450 0.005 260);
+  --line: oklch(0.900 0.005 260);
   --font-body: 'Source Serif 4', serif;
   --font-size: clamp(1rem, 0.5vw + 0.875rem, 1.125rem);
 }
@@ -230,12 +225,11 @@ With Tailwind v4, use `@theme` in the CSS entry point to register custom tokens:
 
 @theme {
   --color-bg: oklch(1.000 0 0);
-  --color-surface: oklch(0.965 0.008 110);
-  --color-primary: oklch(0.450 0.140 110);
-  --color-ink: oklch(0.100 0.008 110);
-  --color-accent: oklch(0.720 0.130 45);
-  --color-muted: oklch(0.460 0.005 110);
-  --color-line: oklch(0.880 0.006 110);
+  --color-surface: oklch(0.970 0.006 260);
+  --color-ink: oklch(0.080 0.005 260);
+  --color-accent: oklch(0.550 0.160 260);
+  --color-muted: oklch(0.450 0.005 260);
+  --color-line: oklch(0.900 0.005 260);
   --font-body: 'Source Serif 4', serif;
 }
 ```
