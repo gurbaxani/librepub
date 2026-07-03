@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "bootstrap-icons/font/bootstrap-icons.css" layer(base);
 
 @theme {
 	/* ---- Neutral palette with blue accent (restrained) ---- */

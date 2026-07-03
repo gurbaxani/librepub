@@ -61,14 +61,19 @@
 		<div class="mt-10 flex flex-col items-center gap-4 sm:flex-row">
 			<a href="/browse" class="btn btn-primary text-base px-8 py-3">
 				Start Reading
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+				<i class="bi bi-arrow-right text-lg leading-none"></i>
 			</a>
 			<a href="/for-authors" class="btn btn-secondary text-base px-8 py-3">
 				Publish Your Work
 			</a>
 		</div>
 		<p class="mt-8 text-sm text-muted font-ui">
-			Free and open source &middot; No account needed to read &middot; Pay what you want
+			<i class="bi bi-shield-check me-1"></i>
+			Free and open source &middot;
+			<i class="bi bi-person ms-1 me-1"></i>
+			No account needed &middot;
+			<i class="bi bi-currency-dollar ms-1 me-1"></i>
+			Pay what you want
 		</p>
 	</div>
 </section>
@@ -87,16 +92,23 @@
 						class="aspect-[3/4] w-full rounded-md"
 						style="background-color: {book.coverColor}"
 					>
-						<div class="flex h-full items-end justify-between p-4">
-							<span class="rounded-sm bg-black/30 px-2 py-0.5 text-xs font-semibold text-white/90 font-ui">
+						<div class="flex h-full items-end p-4">
+							<span class="inline-flex items-center gap-1 rounded-sm bg-black/30 px-2 py-0.5 text-xs font-semibold text-white/90 font-ui">
+								<i class="bi bi-globe2 text-[10px]"></i>
 								Read online
 							</span>
 						</div>
 					</div>
 					<div class="mt-3">
 						<h3 class="font-body text-base font-semibold leading-snug text-ink">{book.title}</h3>
-						<p class="mt-0.5 text-sm text-muted font-ui">{book.author}</p>
-						<p class="mt-1 text-xs text-muted/70 font-ui">{book.format}</p>
+						<p class="mt-0.5 text-sm text-muted font-ui">
+							<i class="bi bi-pencil-fill me-1 text-[10px]"></i>
+							{book.author}
+						</p>
+						<p class="mt-1 text-xs text-muted/70 font-ui">
+							<i class="bi bi-file-earmark text-[10px] me-0.5"></i>
+							{book.format}
+						</p>
 					</div>
 				</article>
 			{/each}
@@ -111,7 +123,7 @@
 		<div class="mt-12 grid gap-12 sm:grid-cols-3">
 			<div>
 				<div class="flex h-12 w-12 items-center justify-center rounded-md bg-accent">
-					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.97 0 0)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+					<i class="bi bi-book-half text-white text-xl"></i>
 				</div>
 				<h3 class="mt-6 font-body text-xl font-semibold text-ink">Open and read</h3>
 				<p class="mt-2 text-ink text-pretty leading-relaxed">
@@ -121,7 +133,7 @@
 			</div>
 			<div>
 				<div class="flex h-12 w-12 items-center justify-center rounded-md bg-accent">
-					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.97 0 0)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+					<i class="bi bi-arrow-left-right text-white text-xl"></i>
 				</div>
 				<h3 class="mt-6 font-body text-xl font-semibold text-ink">Switch devices</h3>
 				<p class="mt-2 text-ink text-pretty leading-relaxed">
@@ -131,7 +143,7 @@
 			</div>
 			<div>
 				<div class="flex h-12 w-12 items-center justify-center rounded-md bg-accent">
-					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.97 0 0)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+					<i class="bi bi-download text-white text-xl"></i>
 				</div>
 				<h3 class="mt-6 font-body text-xl font-semibold text-ink">Download for offline</h3>
 				<p class="mt-2 text-ink text-pretty leading-relaxed">
@@ -156,14 +168,19 @@
 			</div>
 			<a href="/for-authors" class="btn btn-primary mt-6 sm:mt-0">
 				Start Publishing
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+				<i class="bi bi-arrow-right text-lg leading-none"></i>
 			</a>
 		</div>
 		<div class="mt-12 grid gap-8 sm:grid-cols-2">
 			{#each benefits as benefit}
 				<div class="rounded-md border border-line bg-bg p-6">
-					<h3 class="font-ui text-base font-semibold text-ink">{benefit.title}</h3>
-					<p class="mt-2 text-sm text-ink leading-relaxed">{benefit.desc}</p>
+					<div class="flex items-start gap-4">
+						<i class="bi {benefit.icon} mt-0.5 text-accent text-xl"></i>
+						<div>
+							<h3 class="font-ui text-base font-semibold text-ink">{benefit.title}</h3>
+							<p class="mt-2 text-sm text-ink leading-relaxed">{benefit.desc}</p>
+						</div>
+					</div>
 				</div>
 			{/each}
 		</div>
@@ -180,8 +197,14 @@
 			No account needed to read. Start now — no download, no setup, no cost.
 		</p>
 		<div class="mt-8 flex flex-col items-center gap-4 sm:flex-row">
-			<a href="/browse" class="btn btn-primary text-base px-8 py-3">Browse Books</a>
-			<a href="/sign-up" class="btn btn-secondary text-base px-8 py-3">Publish as an Author</a>
+			<a href="/browse" class="btn btn-primary text-base px-8 py-3">
+				<i class="bi bi-book me-1"></i>
+				Browse Books
+			</a>
+			<a href="/sign-up" class="btn btn-secondary text-base px-8 py-3">
+				<i class="bi bi-pencil-square me-1"></i>
+				Publish as an Author
+			</a>
 		</div>
 	</div>
 </section>
