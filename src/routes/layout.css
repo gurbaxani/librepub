@@ -1,4 +1,10 @@
 @import "tailwindcss";
+
+/* Self-hosted fonts via Fontsource — zero external requests */
+@import "@fontsource/source-serif-4" layer(base);
+@import "@fontsource/source-sans-3" layer(base);
+@import "@fontsource/atkinson-hyperlegible" layer(base);
+
 @import "bootstrap-icons/font/bootstrap-icons.css" layer(base);
 
 @theme {
