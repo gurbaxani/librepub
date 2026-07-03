@@ -21,6 +21,7 @@ Publishing should be accessible to everyone. LibrePub puts authors first:
 - 🏗️ Built with [SvelteKit](https://svelte.dev/) — fast, modern, and accessible
 - 🎨 Customizable storefronts for authors
 - 🔗 Permanent links — your books stay accessible, always
+- 🗄️ [PocketBase](https://pocketbase.io/) backend — real-time database, authentication, file storage
 
 ## Getting Started
 
@@ -51,14 +52,15 @@ pnpm preview
 
 ## Tech Stack
 
-| Layer        | Technology                                 |
-| ------------ | ------------------------------------------ |
-| Framework    | [SvelteKit](https://svelte.dev/)           |
-| Language     | TypeScript                                 |
-| Styling      | Tailwind CSS                               |
-| Markdown     | MDsveX                                     |
-| Adapter      | Static (can deploy anywhere)               |
-| Formats      | mobi, epub, PDF (via Calibre / pandoc)     |
+| Layer             | Technology                                 |
+| ----------------- | ------------------------------------------ |
+| Framework         | [SvelteKit](https://svelte.dev/)           |
+| Language          | TypeScript                                 |
+| Styling           | Tailwind CSS                               |
+| Backend & DB      | [PocketBase](https://pocketbase.io/)       |
+| Markdown          | MDsveX                                     |
+| Adapter           | Static (can deploy anywhere)               |
+| Formats           | mobi, epub, PDF (via Calibre / pandoc)     |
 
 ## Roadmap
 
