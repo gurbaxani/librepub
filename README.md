@@ -1,42 +1,89 @@
-# sv
+# LibrePub
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+**LibrePub** is a free and open source platform where authors can freely create, publish, and distribute their books in **mobi**, **epub**, and **PDF** formats — and let their readers **pay what they want**.
 
-## Creating a project
+> Empowering authors with full control over their work. No gatekeepers, no locked formats, no predatory pricing.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Philosophy
 
-```sh
-# create a new project
-npx sv create my-app
-```
+Publishing should be accessible to everyone. LibrePub puts authors first:
 
-To recreate this project with the same configuration:
+- **Freedom** — Publish your work without platform lock-in. Your books, your rights.
+- **Open formats** — Generate mobi (Kindle), epub (universal), and PDF (print-ready) from a single source.
+- **Pay what you want** — Let readers decide the value. Set a suggested price, or let them name their own.
+- **Open source** — The entire platform is transparent, forkable, and community-driven.
 
-```sh
-# recreate this project
-pnpm dlx sv@0.16.1 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:none" sveltekit-adapter="adapter:static" mdsvex --install pnpm librepub
-```
+## Features
 
-## Developing
+- 📖 Author dashboard — manage your books, track downloads and contributions
+- 📚 Multi-format generation — mobi, epub, PDF from a single manuscript
+- 💰 Pay-what-you-want pricing — minimums, suggested prices, or completely free
+- 🏗️ Built with [SvelteKit](https://svelte.dev/) — fast, modern, and accessible
+- 🎨 Customizable storefronts for authors
+- 🔗 Permanent links — your books stay accessible, always
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Getting Started
 
-```sh
-npm run dev
+### Prerequisites
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+- [Node.js](https://nodejs.org/) (v18+)
+- [pnpm](https://pnpm.io/) (recommended) or npm/yarn
 
-## Building
-
-To create a production version of your app:
+### Development
 
 ```sh
-npm run build
+# Install dependencies
+pnpm install
+
+# Start the development server
+pnpm dev
+
+# Open in your browser
+pnpm dev -- --open
 ```
 
-You can preview the production build with `npm run preview`.
+### Building for Production
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+pnpm build
+pnpm preview
+```
+
+## Tech Stack
+
+| Layer        | Technology                                 |
+| ------------ | ------------------------------------------ |
+| Framework    | [SvelteKit](https://svelte.dev/)           |
+| Language     | TypeScript                                 |
+| Styling      | Tailwind CSS                               |
+| Markdown     | MDsveX                                     |
+| Adapter      | Static (can deploy anywhere)               |
+| Formats      | mobi, epub, PDF (via Calibre / pandoc)     |
+
+## Roadmap
+
+- [ ] Manuscript upload and management
+- [ ] Multi-format export pipeline (mobi, epub, PDF)
+- [ ] Pay-what-you-want payment integration
+- [ ] Author dashboard with analytics
+- [ ] Reader storefront / browsing
+- [ ] DRM-free download links
+- [ ] Federation / ActivityPub integration
+
+## Contributing
+
+LibrePub is in early development. Contributions of all kinds are welcome — code, design, documentation, ideas.
+
+1. Fork the repo
+2. Create your feature branch (`git checkout -b feat/amazing-feature`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
+4. Push to the branch (`git push origin feat/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
+
+---
+
+*Built with ❤️ for authors, readers, and the open web.*
