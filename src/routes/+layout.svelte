@@ -22,6 +22,7 @@
 			<a href="/browse" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline hover:text-ink"><i class="bi bi-grid text-xs"></i>Browse</a>
 			<a href="/for-authors" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline hover:text-ink"><i class="bi bi-pencil-square text-xs"></i>For Authors</a>
 			<a href="/about" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline hover:text-ink"><i class="bi bi-info-circle text-xs"></i>About</a>
+			<a href="/login" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline hover:text-ink"><i class="bi bi-box-arrow-in-right text-xs"></i>Log in</a>
 			<a href="/sign-up" class="btn btn-primary hidden sm:inline-flex">
 				Get Started
 			</a>
